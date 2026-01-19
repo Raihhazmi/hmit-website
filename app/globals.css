@@ -1,26 +1,71 @@
 @import "tailwindcss";
 
+/* --- 1. KONFIGURASI TEMA (PENGGANTI tailwind.config.ts) --- */
+@theme {
+  /* Font Custom */
+  --font-poppins: Poppins, sans-serif;
+
+  /* Breakpoints (Opsional, v4 sudah punya default) */
+  --breakpoint-xs: 475px;
+}
+
+/* --- 2. SETUP DARK MODE --- */
+/* Di Tailwind v4, kita perlu memberi tahu bahwa 'dark mode' 
+   aktif jika ada class .dark (yang disuntikkan oleh next-themes)
+*/
+@variant dark (&:where(.dark, .dark *));
+
+/* --- 3. BASE STYLES --- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  font-family: var(--font-poppins);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* Default text & transition */
+  @apply antialiased transition-colors duration-300;
+}
+
+/* --- 4. UTILITIES CUSTOM (Gradient & Animasi) --- */
+@layer utilities {
+  
+  /* Animasi Scroll (Untuk Logo Tech Stack) */
+  @keyframes scroll-smooth {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); } 
+  }
+
+  .animate-scroll-smooth {
+    animation: scroll-smooth 40s linear infinite;
+  }
+  
+  .animate-scroll-smooth:hover {
+    animation-play-state: paused;
+  }
+
+  /* --- DEFINISI BACKGROUND THEME --- */
+  
+  /* TAMPILAN LIGHT (Default) */
+  /* Putih -> Orange Lembut */
+  .bg-theme-gradient {
+    background-image: linear-gradient(to bottom right, #ffffff 0%, #FF6B00 50%, #FC5C02 100%
+);
+
+    color: #1a1a1a; /* Teks Hitam */
+  }
+
+  /* TAMPILAN DARK (Override jika ada class .dark) */
+  /* Hitam -> Coklat -> Orange HMIT */
+  .dark .bg-theme-gradient {
+    background-image: linear-gradient(to bottom right, #000000, #2e0d00, #FF6B00);
+    color: #ffffff; /* Teks Putih */
+  }
+  
+  /* --- CARD THEME (Untuk kotak-kotak konten) --- */
+  .card-theme {
+    @apply bg-white border border-gray-200 text-gray-900;
+  }
+  
+  .dark .card-theme {
+    @apply bg-[#121212] border border-white/10 text-white;
+  }
 }
